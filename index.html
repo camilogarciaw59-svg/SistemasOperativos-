@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Entrada/Salida en Sistemas Operativos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+        <path d="M6 10h2m3 0h2m3 0h2" stroke-linecap="round"/>
+      </svg>
+      Sistemas Operativos · E/S
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Unidad 3 · Sistemas Operativos</div>
+  <h1>Gestión de <span>Entrada/Salida</span><br>en Sistemas Operativos</h1>
+  <p>Dispositivos, controladores, interrupciones, DMA, buffering y caché: todo lo que necesitas saber sobre la gestión de E/S.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">3.1</div><div class="label">Gestión de E/S</div></div>
+    <div class="hero-stat"><div class="num">3.2</div><div class="label">Introducción</div></div>
+    <div class="hero-stat"><div class="num">3.3</div><div class="label">Gestión Eficiente</div></div>
+    <div class="hero-stat"><div class="num">3.4</div><div class="label">Buffering & Caché</div></div>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('t1',this)">3.1 Gestión de E/S</button>
+    <button class="tab-btn" onclick="showTab('t2',this)">3.2 Introducción</button>
+    <button class="tab-btn" onclick="showTab('t3',this)">3.3 Gestión Eficiente</button>
+    <button class="tab-btn" onclick="showTab('t4',this)">3.4 Buffering & Caché</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ===================== TAB 3.1 ===================== -->
+<div id="t1" class="tab-panel active">
+  <div class="section-header">
+    <div class="section-tag">Módulo 3.1</div>
+    <h2>Gestión de Entrada/Salida en Sistemas Operativos</h2>
+    <p>La gestión de E/S se encarga de la comunicación entre el sistema operativo y los dispositivos periféricos, permitiendo que interactúen de manera eficiente y ordenada.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Introducción a los sistemas de E/S</div>
+    <div class="highlight-box">
+      <p>Los sistemas de E/S son la puerta de enlace entre el mundo digital del sistema operativo y el mundo físico de los dispositivos periféricos. Permiten que el SO reciba información de dispositivos externos y también que envíe información hacia ellos.</p>
+    </div>
+    <div class="two-col">
+      <div class="compare-card" style="border-left:3px solid var(--primary);">
+        <h3>Entrada</h3>
+        <p>Los dispositivos de entrada —teclado, ratón, escáneres— permiten que el usuario introduzca información al sistema.</p>
+      </div>
+      <div class="compare-card" style="border-left:3px solid var(--teal-mid);">
+        <h3>Salida</h3>
+        <p>Los dispositivos de salida —pantalla, impresora, altavoces— muestran o reproducen la información procesada por el sistema.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Funciones de los sistemas de E/S</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon purple">⚙️</div>
+        <h3>Control y Gestión de Dispositivos</h3>
+        <p>El SO controla y gestiona el acceso a los dispositivos, estableciendo prioridades y asegurando un uso eficiente de los recursos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon coral">🔔</div>
+        <h3>Manejo de Interrupciones</h3>
+        <p>Los dispositivos de E/S generan interrupciones para notificar al SO que han completado una operación o requieren atención.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">💾</div>
+        <h3>Manejo de Buffering</h3>
+        <p>El SO utiliza buffers para almacenar datos de forma temporal durante las operaciones de E/S, mejorando la eficiencia y velocidad de transferencia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Estructura de los sistemas de E/S</div>
+    <div class="diagram-wrap">
+      <svg width="680" height="290" viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888780"/></marker>
+        </defs>
+        <rect x="270" y="8" width="140" height="46" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
+        <text x="340" y="28" text-anchor="middle" font-size="13" fill="#3C3489" font-family="system-ui" font-weight="500">Proceso / App</text>
+        <text x="340" y="46" text-anchor="middle" font-size="10" fill="#534AB7" font-family="system-ui">solicitud de E/S</text>
+        <line x1="340" y1="54" x2="340" y2="80" stroke="#888780" stroke-width="1" marker-end="url(#a1)"/>
+        <rect x="230" y="80" width="220" height="48" rx="8" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="340" y="101" text-anchor="middle" font-size="13" fill="white" font-family="system-ui" font-weight="500">Sistema Operativo</text>
+        <text x="340" y="119" text-anchor="middle" font-size="10" fill="#AFA9EC" font-family="system-ui">Kernel · Gestión de E/S</text>
+        <line x1="340" y1="128" x2="340" y2="154" stroke="#888780" stroke-width="1" marker-end="url(#a1)"/>
+        <rect x="230" y="154" width="220" height="46" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="0.5"/>
+        <text x="340" y="174" text-anchor="middle" font-size="13" fill="#854F0B" font-family="system-ui" font-weight="500">Interfaz de E/S</text>
+        <text x="340" y="192" text-anchor="middle" font-size="10" fill="#BA7517" font-family="system-ui">instrucciones y reglas</text>
+        <line x1="230" y1="177" x2="155" y2="220" stroke="#888780" stroke-width="1" marker-end="url(#a1)"/>
+        <line x1="340" y1="200" x2="340" y2="228" stroke="#888780" stroke-width="1" marker-end="url(#a1)"/>
+        <line x1="450" y1="177" x2="525" y2="220" stroke="#888780" stroke-width="1" marker-end="url(#a1)"/>
+        <rect x="60" y="220" width="140" height="46" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
+        <text x="130" y="241" text-anchor="middle" font-size="12" fill="#0F6E56" font-family="system-ui" font-weight="500">Controlador 1</text>
+        <text x="130" y="257" text-anchor="middle" font-size="10" fill="#1D9E75" font-family="system-ui">dispositivo</text>
+        <rect x="270" y="228" width="140" height="46" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
+        <text x="340" y="249" text-anchor="middle" font-size="12" fill="#0F6E56" font-family="system-ui" font-weight="500">Controlador 2</text>
+        <text x="340" y="265" text-anchor="middle" font-size="10" fill="#1D9E75" font-family="system-ui">dispositivo</text>
+        <rect x="480" y="220" width="140" height="46" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
+        <text x="550" y="241" text-anchor="middle" font-size="12" fill="#0F6E56" font-family="system-ui" font-weight="500">Controlador N</text>
+        <text x="550" y="257" text-anchor="middle" font-size="10" fill="#1D9E75" font-family="system-ui">dispositivo</text>
+      </svg>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon teal">🔌</div>
+        <h3>Controladores de Dispositivos</h3>
+        <p>Actúan como intermediarios entre el SO y los dispositivos periféricos, traduciendo las órdenes del SO a comandos que los dispositivos pueden entender.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon coral">🔧</div>
+        <h3>Controlador de E/S</h3>
+        <p>Gestiona las interrupciones generadas por los dispositivos y transfiere datos entre los dispositivos y la memoria principal.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">📡</div>
+        <h3>Interfaz de E/S</h3>
+        <p>Proporciona un conjunto de instrucciones y reglas que permiten al SO comunicarse con los controladores de dispositivos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Estrategias de gestión</div>
+    <div class="two-col">
+      <div class="compare-card" style="border-left:3px solid var(--coral-mid);">
+        <h3>E/S Síncrona</h3>
+        <p>El proceso debe <strong>esperar</strong> hasta que la operación de E/S se complete antes de continuar. Puede resultar en desperdicio de tiempo de CPU, especialmente si la operación es lenta.</p>
+      </div>
+      <div class="compare-card" style="border-left:3px solid var(--teal-mid);">
+        <h3>E/S Asíncrona</h3>
+        <p>El proceso <strong>continúa su ejecución</strong> mientras la operación de E/S se realiza en segundo plano, mejorando la eficiencia de la CPU.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Técnicas de programación de E/S</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon coral">🔔</div>
+        <h3>Por Interrupciones</h3>
+        <p>El controlador genera una interrupción cuando completa una operación, notificando al SO que está disponible para atender a otro proceso.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">🔍</div>
+        <h3>Por Sondeo (Polling)</h3>
+        <p>El SO verifica periódicamente el estado de los dispositivos para saber si han completado una operación. Sencillo pero puede desperdiciar ciclos de CPU.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🚀</div>
+        <h3>Por DMA</h3>
+        <p>El Acceso Directo a Memoria permite a los dispositivos transferir datos directamente a la memoria principal sin intervención del CPU, mejorando la eficiencia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Interrupciones de E/S</div>
+    <table class="styled-table">
+      <thead><tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Interrupción de Hardware</strong></td><td>Generada por un dispositivo de hardware al completar una operación o requerir atención.</td><td>Disco duro, tarjeta de red</td></tr>
+        <tr><td><strong>Interrupción de Software</strong></td><td>Generada por un comando de software, como una llamada al sistema.</td><td>System call, trap</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Controladores de Dispositivos</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon purple">💬</div>
+        <h3>Comunicación</h3>
+        <p>Se encargan de la comunicación entre el SO y los dispositivos de E/S, asegurando que ambos lados comprendan el lenguaje del otro.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">📊</div>
+        <h3>Gestión de Recursos</h3>
+        <p>Gestionan los recursos de E/S como los registros de estado y las interrupciones, optimizando su uso.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon coral">🔔</div>
+        <h3>Manejo de Interrupciones</h3>
+        <p>Son responsables de manejar las interrupciones generadas por los dispositivos, notificando al SO cuando se completa una operación o se produce un error.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Acceso Directo a Memoria (DMA)</div>
+    <div class="diagram-wrap">
+      <svg width="640" height="195" viewBox="0 0 640 195" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888780"/></marker>
+          <marker id="a2r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#D85A30"/></marker>
+        </defs>
+        <rect x="20" y="65" width="110" height="54" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
+        <text x="75" y="89" text-anchor="middle" font-size="13" fill="#3C3489" font-family="system-ui" font-weight="500">CPU</text>
+        <text x="75" y="108" text-anchor="middle" font-size="10" fill="#534AB7" font-family="system-ui">procesador</text>
+        <line x1="130" y1="92" x2="200" y2="92" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+        <text x="165" y="86" text-anchor="middle" font-size="9" fill="#888780" font-family="system-ui">solicitud</text>
+        <rect x="200" y="65" width="130" height="54" rx="8" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="265" y="89" text-anchor="middle" font-size="13" fill="white" font-family="system-ui" font-weight="500">DMA</text>
+        <text x="265" y="108" text-anchor="middle" font-size="10" fill="#AFA9EC" font-family="system-ui">controlador</text>
+        <line x1="330" y1="80" x2="400" y2="50" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+        <text x="385" y="57" text-anchor="middle" font-size="9" fill="#888780" font-family="system-ui">escribe</text>
+        <rect x="400" y="22" width="130" height="52" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="0.5"/>
+        <text x="465" y="45" text-anchor="middle" font-size="13" fill="#854F0B" font-family="system-ui" font-weight="500">Memoria RAM</text>
+        <text x="465" y="63" text-anchor="middle" font-size="10" fill="#BA7517" font-family="system-ui">memoria principal</text>
+        <line x1="400" y1="115" x2="330" y2="108" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+        <text x="363" y="125" text-anchor="middle" font-size="9" fill="#888780" font-family="system-ui">datos</text>
+        <rect x="400" y="100" width="130" height="52" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
+        <text x="465" y="123" text-anchor="middle" font-size="13" fill="#0F6E56" font-family="system-ui" font-weight="500">Dispositivo E/S</text>
+        <text x="465" y="141" text-anchor="middle" font-size="10" fill="#1D9E75" font-family="system-ui">disco / red</text>
+        <path d="M265 119 Q265 170 75 170 Q75 150 75 119" fill="none" stroke="#D85A30" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a2r)"/>
+        <text x="170" y="184" text-anchor="middle" font-size="9" fill="#D85A30" font-family="system-ui">notificación de finalización al CPU</text>
+      </svg>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h4>Solicitud de DMA</h4><p>El dispositivo de E/S solicita acceso directo a la memoria al controlador de DMA.</p></div></div>
+      <div class="step"><div class="step-num teal">2</div><div><h4>Transferencia de datos</h4><p>El controlador de DMA transfiere los datos del dispositivo de E/S a la memoria principal o viceversa.</p></div></div>
+      <div class="step"><div class="step-num coral">3</div><div><h4>Notificación de finalización</h4><p>El controlador de DMA notifica al CPU cuando la transferencia de datos se ha completado.</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Conclusiones del módulo 3.1</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon teal">⚡</div><h3>Eficiencia</h3><p>La gestión de E/S es esencial para la eficiencia del SO, mejorando el rendimiento y la velocidad de las operaciones.</p></div>
+      <div class="card"><div class="card-icon purple">📈</div><h3>Escalabilidad</h3><p>Las estrategias de gestión de E/S deben ser escalables para manejar la creciente complejidad de los sistemas modernos.</p></div>
+      <div class="card"><div class="card-icon coral">🔒</div><h3>Seguridad</h3><p>La gestión de E/S debe garantizar la seguridad del SO y la integridad de los datos al controlar el acceso a los dispositivos.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 3.2 ===================== -->
+<div id="t2" class="tab-panel">
+  <div class="section-header">
+    <div class="section-tag teal">Módulo 3.2</div>
+    <h2>Introducción a la Gestión de Entrada/Salida</h2>
+    <p>La gestión de E/S es un componente fundamental de los sistemas operativos modernos, crucial para que el usuario interactúe con el ordenador y los programas accedan a los datos necesarios.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Importancia de la E/S en los Sistemas Operativos</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h4>Interacción con el usuario</h4><p>La E/S facilita la interacción del usuario con el sistema, permitiendo la entrada de comandos, la visualización de resultados y el control de dispositivos.</p></div></div>
+      <div class="step"><div class="step-num teal">2</div><div><h4>Acceso a datos</h4><p>Permite a los procesos acceder a información almacenada en dispositivos de almacenamiento, como discos duros y unidades de almacenamiento externo.</p></div></div>
+      <div class="step"><div class="step-num coral">3</div><div><h4>Comunicación con otros dispositivos</h4><p>Facilita la comunicación con otros dispositivos conectados al sistema, como impresoras, escáneres y redes.</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Arquitectura de la gestión de E/S</div>
+    <div class="highlight-box teal">
+      <p>La arquitectura se basa en una capa intermedia entre el SO y los dispositivos de E/S, conocida como controlador de E/S, que gestiona las peticiones y traduce las instrucciones del SO al lenguaje específico de cada dispositivo.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h4>Peticiones de E/S</h4><p>Los procesos envían peticiones de E/S al sistema operativo, especificando el dispositivo y la operación que se desea realizar.</p></div></div>
+      <div class="step"><div class="step-num teal">2</div><div><h4>Control de E/S</h4><p>El SO gestiona las peticiones y se comunica con el controlador de E/S correspondiente para ejecutar la operación.</p></div></div>
+      <div class="step"><div class="step-num coral">3</div><div><h4>Transferencia de datos</h4><p>Los datos se transfieren entre el dispositivo de E/S y la memoria del sistema a través del controlador de E/S.</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Tipos de dispositivos de E/S</div>
+    <div class="device-cols">
+      <div class="device-group">
+        <h3><span class="badge badge-purple">Dispositivos de Entrada</span></h3>
+        <ul class="device-list entrada">
+          <li>Teclado</li><li>Ratón / Mouse</li><li>Escáner</li><li>Micrófono</li><li>Cámara Web</li>
+        </ul>
+      </div>
+      <div class="device-group">
+        <h3><span class="badge badge-teal">Dispositivos de Salida</span></h3>
+        <ul class="device-list salida">
+          <li>Monitor / Pantalla</li><li>Impresora</li><li>Altavoces</li><li>Pantalla Táctil</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Operaciones básicas de E/S</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon teal">📥</div><h3>Lectura</h3><p>El SO lee datos del dispositivo de E/S y los transfiere a la memoria del sistema.</p></div>
+      <div class="card"><div class="card-icon coral">📤</div><h3>Escritura</h3><p>El SO escribe datos de la memoria del sistema al dispositivo de E/S.</p></div>
+      <div class="card"><div class="card-icon amber">🎛️</div><h3>Control</h3><p>El SO envía comandos de control al dispositivo para modificar su configuración o realizar otras acciones.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Manejo de interrupciones de E/S — flujo completo</div>
+    <table class="styled-table">
+      <thead><tr><th>Paso</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>El dispositivo de E/S completa la operación.</td></tr>
+        <tr><td>2</td><td>El dispositivo envía una señal de interrupción al controlador de E/S.</td></tr>
+        <tr><td>3</td><td>El controlador de E/S notifica la interrupción al sistema operativo.</td></tr>
+        <tr><td>4</td><td>El SO guarda el estado del proceso actual.</td></tr>
+        <tr><td>5</td><td>El SO ejecuta el manejador de interrupciones correspondiente.</td></tr>
+        <tr><td>6</td><td>El manejador procesa la interrupción y actualiza el estado del dispositivo.</td></tr>
+        <tr><td>7</td><td>El SO restaura el estado del proceso anterior y continúa su ejecución.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Técnicas de transferencia de datos</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon purple">🖥️</div><h3>Transferencia Programada</h3><p>El procesador controla directamente la transferencia. Es sencilla pero puede ser lenta si el procesador debe esperar la finalización de cada operación.</p></div>
+      <div class="card"><div class="card-icon coral">🔔</div><h3>Transferencia por Interrupción</h3><p>El dispositivo notifica al SO cuando está listo mediante una señal de interrupción. Más eficiente que la programada, la CPU puede continuar con otros procesos.</p></div>
+      <div class="card"><div class="card-icon teal">🚀</div><h3>Acceso Directo a Memoria (DMA)</h3><p>El dispositivo transfiere datos directamente a la memoria sin intervención del procesador. Es la técnica más eficiente, libera totalmente la CPU.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Buffering y Almacenamiento en Caché</div>
+    <div class="two-col">
+      <div class="compare-card" style="border-left:3px solid var(--primary);">
+        <h3>Buffering</h3>
+        <p>Área de memoria temporal para almacenar datos durante la transferencia entre el dispositivo y el sistema. Permite al procesador continuar mientras se realiza la E/S.</p>
+      </div>
+      <div class="compare-card" style="border-left:3px solid var(--teal-mid);">
+        <h3>Almacenamiento en Caché</h3>
+        <p>Pequeña área de memoria de alta velocidad para datos de acceso frecuente. Evita acceder repetidamente a dispositivos más lentos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Aspectos de rendimiento en la E/S</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon purple">⏱️</div><h3>Tiempo de Acceso</h3><p>El tiempo que tarda un dispositivo en acceder a los datos. Los dispositivos más rápidos como la caché tienen tiempos de acceso más cortos.</p></div>
+      <div class="card"><div class="card-icon teal">📶</div><h3>Tasa de Transferencia</h3><p>La cantidad de datos transferidos por unidad de tiempo. Técnicas como el DMA tienen tasas de transferencia más altas.</p></div>
+      <div class="card"><div class="card-icon amber">💾</div><h3>Tamaño del Buffer</h3><p>Un buffer más grande puede mejorar el rendimiento al almacenar más datos antes de procesarlos, aunque consume más memoria del sistema.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Conclusiones y Recomendaciones del módulo 3.2</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon teal">⚡</div><h3>Eficiencia</h3><p>Implementar técnicas eficientes como el DMA puede mejorar significativamente el rendimiento de las operaciones de E/S.</p></div>
+      <div class="card"><div class="card-icon amber">🔧</div><h3>Optimización</h3><p>Ajustar el tamaño de los buffers y el uso de la caché puede mejorar la eficiencia general de las operaciones de E/S.</p></div>
+      <div class="card"><div class="card-icon purple">🛠️</div><h3>Mantenimiento</h3><p>Supervisar el estado de los dispositivos y realizar mantenimiento preventivo puede prevenir problemas de rendimiento y garantizar la estabilidad del sistema.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 3.3 ===================== -->
+<div id="t3" class="tab-panel">
+  <div class="section-header">
+    <div class="section-tag coral">Módulo 3.3</div>
+    <h2>Gestión Eficiente de Entrada/Salida: Un Desafío</h2>
+    <p>Exploración de los desafíos que se presentan en la gestión de E/S, así como estrategias para optimizar el rendimiento y la confiabilidad de nuestras aplicaciones.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Objetivos de la sesión</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon purple">🎯</div><h3>Comprender los Desafíos</h3><p>Analizar los principales obstáculos que dificultan la gestión eficiente de E/S: rendimiento, confiabilidad y escalabilidad.</p></div>
+      <div class="card"><div class="card-icon teal">🗺️</div><h3>Identificar Estrategias Clave</h3><p>Examinar técnicas para optimizar la gestión de E/S, desde la organización de datos hasta la utilización de mecanismos de caché.</p></div>
+      <div class="card"><div class="card-icon amber">💬</div><h3>Fomentar el Debate</h3><p>Promover la participación activa en la discusión y análisis de casos prácticos para fomentar el pensamiento crítico.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">¿Qué es la Entrada/Salida?</div>
+    <div class="highlight-box">
+      <p>La Entrada/Salida (E/S) se refiere al intercambio de información entre un sistema informático y el mundo exterior, implicando la interacción con dispositivos como teclados, ratones, impresoras, discos duros y redes.</p>
+    </div>
+    <div class="highlight-box teal">
+      <p>La gestión de E/S es esencial para el funcionamiento de un SO: controla el flujo de datos, gestiona el acceso a los dispositivos y garantiza la coherencia de la información.</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Desafíos en la gestión de E/S</div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-head" onclick="toggleAcc(this)"><span>🚀 Rendimiento</span><span class="acc-arrow">▾</span></div>
+        <div class="acc-body"><div class="acc-content">Optimizar la velocidad de transferencia de datos entre los dispositivos y el SO es un reto constante. El rendimiento puede verse afectado por la velocidad del dispositivo, la latencia y el ancho de banda. Los cuellos de botella en E/S son una de las causas más comunes de bajo rendimiento en sistemas informáticos.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><span>🛡️ Confiabilidad</span><span class="acc-arrow">▾</span></div>
+        <div class="acc-body"><div class="acc-content">La integridad de los datos es fundamental en la gestión de E/S. Se debe asegurar que los datos se transfieran correctamente y que se protejan ante posibles errores o fallos en los dispositivos. Técnicas como la verificación de errores, el uso de redundancia y la recuperación ante fallos son esenciales.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><span>📈 Escalabilidad</span><span class="acc-arrow">▾</span></div>
+        <div class="acc-body"><div class="acc-content">Los sistemas operativos deben ser capaces de gestionar un volumen creciente de dispositivos de E/S y adaptarse a las demandas de aplicaciones que requieren un mayor flujo de datos. Una arquitectura escalable evita que el sistema se convierta en un cuello de botella a medida que crece.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Estrategias para una gestión eficiente</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h4>Organización de Datos</h4><p>Optimizar la organización de los datos en el almacenamiento —fragmentación, agrupación, caché— puede mejorar el rendimiento de E/S y reducir la latencia al acceder a los datos.</p></div></div>
+      <div class="step"><div class="step-num teal">2</div><div><h4>Gestión de Dispositivos</h4><p>Implementar mecanismos eficientes como la planificación de tareas y la administración de colas garantiza que los recursos se utilicen de manera óptima y se minimicen los conflictos.</p></div></div>
+      <div class="step"><div class="step-num coral">3</div><div><h4>Estrategias de Transferencia</h4><p>Utilizar técnicas como DMA e interrupciones de E/S reduce la carga del procesador y optimiza la transferencia de datos entre dispositivos.</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Ejemplo 1 — Optimización de acceso a disco</div>
+    <div class="highlight-box amber">
+      <p>Al aplicar técnicas de organización de datos como la asignación contigua o las listas enlazadas, se puede reducir el tiempo de búsqueda y acceso, mejorando el rendimiento general. El uso de caché de disco reduce adicionalmente la latencia al acceder a los datos más utilizados.</p>
+    </div>
+    <div class="two-col">
+      <div class="compare-card">
+        <h3>Asignación contigua</h3>
+        <p>Los datos se almacenan en bloques contiguos del disco, reduciendo el movimiento del cabezal y el tiempo de acceso.</p>
+      </div>
+      <div class="compare-card">
+        <h3>Caché de disco</h3>
+        <p>Los datos más accedidos se guardan en memoria rápida, evitando lecturas repetidas al disco físico y reduciendo la latencia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Ejemplo 2 — Manejo de dispositivos de E/S concurrentes</div>
+    <div class="highlight-box teal">
+      <p>La gestión de múltiples dispositivos que operan concurrentemente requiere técnicas de planificación como la planificación por prioridades o por turnos. El objetivo es equilibrar las necesidades de cada dispositivo y evitar que uno bloquee el acceso a los demás.</p>
+    </div>
+    <div class="two-col">
+      <div class="compare-card">
+        <h3>Planificación por prioridades</h3>
+        <p>Los dispositivos o procesos con mayor prioridad acceden primero al procesador. Útil cuando algunos procesos son más críticos que otros.</p>
+      </div>
+      <div class="compare-card">
+        <h3>Planificación por turnos (Round Robin)</h3>
+        <p>Cada dispositivo o proceso recibe una porción igual de tiempo de CPU de forma rotativa, garantizando equidad en el acceso.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Ejercicio práctico — Simulación de un sistema de E/S</div>
+    <div class="steps">
+      <div class="step"><div class="step-num amber">1</div><div><h4>Escena</h4><p>Imagine un sistema con varios procesos que necesitan acceder a un único disco duro simultáneamente.</p></div></div>
+      <div class="step"><div class="step-num amber">2</div><div><h4>Simulación</h4><p>Simule el comportamiento del sistema al ejecutar estos procesos en un orden determinado, teniendo en cuenta el tiempo de acceso al disco y el procesamiento de las solicitudes.</p></div></div>
+      <div class="step"><div class="step-num amber">3</div><div><h4>Análisis</h4><p>Analice el impacto de las estrategias de planificación en el tiempo de respuesta. ¿Cómo afectaría el uso de una cola FIFO vs. una cola por prioridades?</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Conclusiones y próximos pasos</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon teal">✅</div><h3>Gestión eficiente es clave</h3><p>La gestión eficiente de E/S es fundamental para el rendimiento, la confiabilidad y la escalabilidad de los sistemas operativos modernos.</p></div>
+      <div class="card"><div class="card-icon purple">🔬</div><h3>Investigación continua</h3><p>La gestión de E/S es un campo en constante evolución. Es importante seguir investigando y adaptándose a las nuevas tecnologías y demandas.</p></div>
+      <div class="card"><div class="card-icon coral">💡</div><h3>Soluciones innovadoras</h3><p>La comprensión de las estrategias y desafíos actuales es esencial para el desarrollo de soluciones innovadoras en el ámbito de los sistemas operativos.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 3.4 ===================== -->
+<div id="t4" class="tab-panel">
+  <div class="section-header">
+    <div class="section-tag amber">Módulo 3.4</div>
+    <h2>Sistemas Operativos: Buffering y Caché</h2>
+    <p>El buffering y el caché son mecanismos fundamentales que actúan como intermediarios entre el hardware y las aplicaciones, mejorando la velocidad de acceso a los datos y optimizando el uso de los recursos del sistema.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">¿Qué es el buffering?</div>
+    <div class="highlight-box amber">
+      <p>El buffering involucra la creación de una zona de almacenamiento temporal —el buffer— donde se almacenan datos antes de ser procesados o transmitidos. Esta área intermedia permite al SO gestionar la E/S de forma más eficiente, evitando que las operaciones de lectura/escritura se produzcan directamente entre el hardware y las aplicaciones.</p>
+    </div>
+    <div class="two-col">
+      <div class="compare-card">
+        <h3>Ejemplos de buffering</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-muted)">
+          <li>▸ Reproducción de videos en streaming</li>
+          <li>▸ Descarga de archivos grandes</li>
+          <li>▸ Impresión de documentos</li>
+          <li>▸ Grabación de audio / video</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h3>Propósito del buffering</h3>
+        <p>Evitar que las operaciones de E/S bloqueen la CPU mientras esperan la finalización de una operación lenta. Al almacenar los datos en un buffer, la CPU puede continuar con otras tareas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Función del buffering</div>
+    <div class="steps">
+      <div class="step"><div class="step-num amber">1</div><div><h4>Transferencia uniforme de datos</h4><p>Sincroniza la velocidad de las operaciones de E/S con la velocidad de la CPU, evitando que la CPU quede esperando la finalización de operaciones lentas.</p></div></div>
+      <div class="step"><div class="step-num amber">2</div><div><h4>Reducción del riesgo de pérdida de datos</h4><p>Si la velocidad de transferencia no es constante, los buffers previenen la pérdida de datos al proporcionar almacenamiento temporal para los datos aún no procesados.</p></div></div>
+      <div class="step"><div class="step-num amber">3</div><div><h4>Manipulación previa a la transmisión</h4><p>En algunos casos, los datos se procesan dentro del buffer antes de enviarse a la aplicación, mejorando la eficiencia y la calidad de la información.</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Tipos de buffering</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon purple">📥</div><h3>Buffering de entrada</h3><p>Almacena datos que se están leyendo desde un dispositivo de entrada como un teclado, un ratón o un disco duro.</p></div>
+      <div class="card"><div class="card-icon teal">📤</div><h3>Buffering de salida</h3><p>Almacena datos que se están escribiendo en un dispositivo de salida como una pantalla, una impresora o un disco duro.</p></div>
+      <div class="card"><div class="card-icon coral">🔄</div><h3>Buffering circular</h3><p>Utiliza una estructura de datos circular para almacenar y gestionar los datos, permitiendo un acceso rápido y eficiente.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Ventajas y desventajas del buffering</div>
+    <div class="two-col">
+      <div class="compare-card" style="border-left:3px solid var(--teal-mid);">
+        <h3>✅ Ventajas</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text-muted);margin-top:8px">
+          <li>▸ <strong>Mayor rendimiento</strong>: reduce los tiempos de espera de la CPU</li>
+          <li>▸ <strong>Mayor eficiencia</strong>: minimiza las operaciones de E/S directas</li>
+          <li>▸ <strong>Mejor gestión de datos</strong>: controla el flujo de información de forma más precisa</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="border-left:3px solid var(--coral-mid);">
+        <h3>❌ Desventajas</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text-muted);margin-top:8px">
+          <li>▸ <strong>Mayor consumo de memoria</strong>: los buffers requieren espacio en RAM</li>
+          <li>▸ <strong>Posibles cuellos de botella</strong>: si la velocidad de transferencia no es constante</li>
+          <li>▸ <strong>Complejidad adicional</strong>: gestión de buffers sofisticada añade complejidad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">¿Qué es el caché?</div>
+    <div class="highlight-box teal">
+      <p>El caché es una pequeña cantidad de memoria de alta velocidad que almacena los datos a los que se accede con más frecuencia, actuando como intermediario entre la CPU y la memoria principal para reducir el tiempo de acceso.</p>
+    </div>
+    <div class="diagram-wrap">
+      <svg width="640" height="195" viewBox="0 0 640 195" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888780"/></marker>
+          <marker id="a3g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1D9E75"/></marker>
+          <marker id="a3r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#D85A30"/></marker>
+        </defs>
+        <rect x="20" y="68" width="105" height="52" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
+        <text x="72" y="91" text-anchor="middle" font-size="13" fill="#3C3489" font-family="system-ui" font-weight="500">CPU</text>
+        <text x="72" y="109" text-anchor="middle" font-size="10" fill="#534AB7" font-family="system-ui">busca dato</text>
+        <line x1="125" y1="94" x2="195" y2="94" stroke="#888780" stroke-width="1" marker-end="url(#a3)"/>
+        <rect x="195" y="58" width="145" height="72" rx="8" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="267" y="82" text-anchor="middle" font-size="13" fill="white" font-family="system-ui" font-weight="500">Caché</text>
+        <text x="267" y="100" text-anchor="middle" font-size="10" fill="#AFA9EC" font-family="system-ui">memoria rápida</text>
+        <text x="267" y="118" text-anchor="middle" font-size="9" fill="#7F77DD" font-family="system-ui">datos frecuentes</text>
+        <path d="M267 58 Q267 18 72 18 Q72 42 72 68" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3g)"/>
+        <text x="170" y="12" text-anchor="middle" font-size="10" fill="#1D9E75" font-family="system-ui" font-weight="500">✓ Cache hit → retorno rápido</text>
+        <line x1="340" y1="94" x2="410" y2="94" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3r)"/>
+        <text x="375" y="87" text-anchor="middle" font-size="9" fill="#D85A30" font-family="system-ui">cache miss</text>
+        <rect x="410" y="68" width="120" height="52" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="0.5"/>
+        <text x="470" y="91" text-anchor="middle" font-size="13" fill="#854F0B" font-family="system-ui" font-weight="500">Memoria RAM</text>
+        <text x="470" y="109" text-anchor="middle" font-size="10" fill="#BA7517" font-family="system-ui">más lenta</text>
+        <path d="M470 120 Q470 165 267 165 Q267 142 267 130" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a3)"/>
+        <text x="370" y="178" text-anchor="middle" font-size="9" fill="#888780" font-family="system-ui">guarda en caché para la próxima vez</text>
+      </svg>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h4>Acceso a datos</h4><p>Cuando la CPU necesita un dato, primero lo busca en la caché. Si está disponible (cache hit), se devuelve muy rápidamente.</p></div></div>
+      <div class="step"><div class="step-num coral">2</div><div><h4>Cache miss</h4><p>Si el dato no está en la caché, la CPU debe acceder a la memoria principal, lo que es un proceso mucho más lento.</p></div></div>
+      <div class="step"><div class="step-num teal">3</div><div><h4>Almacenamiento en caché</h4><p>Después de recuperar el dato de la memoria principal, se guarda en la caché para acceder rápidamente la próxima vez.</p></div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Función del caché</div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon teal">⚡</div><h3>Acceso Rápido</h3><p>Almacena una pequeña cantidad de datos de uso frecuente para que la CPU pueda acceder a ellos de forma muy rápida.</p></div>
+      <div class="card"><div class="card-icon purple">⏱️</div><h3>Reducción del Tiempo de Acceso</h3><p>Mejora el rendimiento de las aplicaciones al reducir el tiempo necesario para acceder a los datos más utilizados.</p></div>
+      <div class="card"><div class="card-icon amber">🔋</div><h3>Mejor Eficiencia de la CPU</h3><p>Permite que la CPU se concentre en tareas más importantes, ya que no tiene que esperar tanto tiempo para acceder a los datos.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Ventajas y desventajas del caché</div>
+    <table class="styled-table">
+      <thead><tr><th>Aspecto</th><th>Ventajas</th><th>Desventajas</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Velocidad</strong></td><td>Acceso muy rápido a datos frecuentes</td><td>Capacidad limitada; no sirve para todos los datos</td></tr>
+        <tr><td><strong>Rendimiento</strong></td><td>Mejora notable el rendimiento de las aplicaciones</td><td>Gestión y mantenimiento complejo en sistemas grandes</td></tr>
+        <tr><td><strong>Costo</strong></td><td>Reduce llamadas repetidas a dispositivos lentos</td><td>La memoria de caché es más costosa que la RAM</td></tr>
+        <tr><td><strong>Coherencia</strong></td><td>Datos de acceso frecuente siempre disponibles</td><td>Mantener coherencia con la memoria principal es un desafío</td></tr>
+        <tr><td><strong>Energía</strong></td><td>Reduce el consumo energético del sistema</td><td>Añade complejidad al diseño del sistema</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Comparativa final: Buffer vs. Caché</div>
+    <div class="two-col">
+      <div class="compare-card" style="border-left:3px solid var(--primary);">
+        <h3>Buffer <span class="badge badge-purple">temporal</span></h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-muted);margin-top:8px">
+          <li>▸ Almacenamiento temporal durante transferencias</li>
+          <li>▸ Permite operaciones asíncronas de E/S</li>
+          <li>▸ Reduce el bloqueo de la CPU</li>
+          <li>▸ Se libera tras procesar los datos</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="border-left:3px solid var(--teal-mid);">
+        <h3>Caché <span class="badge badge-teal">persistente</span></h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-muted);margin-top:8px">
+          <li>▸ Retiene datos de acceso frecuente</li>
+          <li>▸ Acelera el acceso a datos ya consultados</li>
+          <li>▸ Memoria de alta velocidad y costo elevado</li>
+          <li>▸ Requiere gestión de coherencia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>Gestión de Entrada/Salida en Sistemas Operativos · Unidad 3 · Material educativo</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
